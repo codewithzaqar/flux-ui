@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>Flux v0.0.1a Demo</title>
+	<style>
+		body { font-family: sans-serif; padding: 2rem; }
+		button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+		.counter-box { border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+	</style>
+</head>
+<body>
+	<h1>Flux v0.0.1a</h1>
+	<div id="app"></div>
+
+	<script type="module">
+		import FluxUI from './src/index.js';FluxUI
+
+		// 1. Initialize Store
+		const store = FluxUI.createStore({
+			count: 0,
+			title: "Alpha Test"
+		});
+
+		// 2. Define View
+		const AppView = (state) => `
+			<div class="counter-box">
+				<h2>${state.title}</h2>
+				<p>Current Count: <strong>${state.count}</strong></p>
+
+				<button data-action="decrement">-</button>
+				<button data-action="increment">+</button>
+			</div>
+		`;
+
+		// 3. Mount
+		const renderer = FluxUI.createRenderer(document.getElementById('app'));
+		renderer(AppView, store)
+	</script>
+</body>
+</html>

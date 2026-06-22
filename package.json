@@ -1,0 +1,13 @@
+{
+	"name": "flux-ui",
+	"version": "0.0.1a",
+	"description": "A zero-dependency reactive micro-library.",
+	"type": "module",
+	"main": "./src/index.js",
+	"scripts": {
+		"start": "npx http-server . -p 8080"
+	},
+	"keywords": ["ui","reactive","lightweight"],
+	"author": "codewithzaqar",
+	"license": "MIT"
+}
